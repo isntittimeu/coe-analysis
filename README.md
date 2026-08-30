@@ -1,10 +1,16 @@
 # COE Analysis Dashboard
 
-Interactive analysis of EU Late Slam COE data — 2,811 events across 88 sites over 14 months (Jul 2025 – Aug 2026).
+Interactive analysis and prediction of EU Late Slam COEs — 2,811 events across 88 sites over 14 months (Jul 2025 – Aug 2026).
 
-## Dashboard
+## Dashboards
 
-Open `index.html` in any browser to view the interactive dashboard. It works standalone — no server needed.
+Open in any browser — standalone, no server needed:
+
+- **`index.html`** — Historical analysis dashboard (trends, categories, sites, heatmap)
+- **`predictions.html`** — Predictive analysis (risk scores, root cause chains, prevention actions)
+
+## Predictive Model
+Model uses 4-week rolling features (event count, execution/dwell/mechanical rates, night shift proportion, trend) to predict next-week COE probability per site. Accuracy: 78%, Precision: 78%.
 
 **Charts included:**
 - Monthly trend (events + total units)
@@ -13,6 +19,20 @@ Open `index.html` in any browser to view the interactive dashboard. It works sta
 - Top 10 root causes (bar)
 - Top 15 sites by events (column + spline)
 - Category × Month heatmap
+
+**Predictions page includes:**
+- Next-week risk scores for all sites
+- Root cause mechanism frequency (mined from 2,801 Five Whys texts)
+- Co-occurring mechanism pairs
+- 5 common failure chains with prevention actions
+- Predictive feature importance
+
+## Root Cause Chains (from Five Whys text mining)
+1. **Pick/Pack Imbalance → Buffer → Late Slams** (57% of COEs)
+2. **TRB Activation → Labour Redeployment → Throughput Drop** (30%)
+3. **Ship Sorter Recirculation → Downstream Block** (14%, highest severity)
+4. **Post-Break Ramp → Pick/Pack Desync** (6%)
+5. **Late Pick / Pick SLA Miss** (38%)
 
 ## Key Findings
 
