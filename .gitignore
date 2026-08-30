@@ -1,0 +1,9 @@
+# Data files (confidential)
+*.csv
+*.xlsx
+*.xlsm
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
