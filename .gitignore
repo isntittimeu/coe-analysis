@@ -3,6 +3,10 @@
 *.xlsx
 *.xlsm
 
+# Local backup copies (old versions are already in git history)
+*_v1_*
+*Copy.gitignore
+
 # OS
 .DS_Store
 Thumbs.db

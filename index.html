@@ -1,66 +1,40 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8">
-<title>COE Analysis Dashboard — EU Late Slams</title>
+<title>COE Analysis Dashboard — EU Late Slams (Approved COEs)</title>
 <script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/highcharts.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/modules/heatmap.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/highcharts@12.1.2/modules/accessibility.js"></script>
 <style>
-:root {
-  --color-bg: #ffffff;
-  --color-bg-secondary: #f8f9fa;
-  --color-text: #172b4d;
-  --color-text-secondary: #44546f;
-  --color-text-muted: #8993a4;
-  --color-border-light: #ebecf0;
-  --color-border: #dfe1e6;
-  --color-primary: #0052CC;
-  --color-success: #36b37e;
-  --color-error: #de350b;
-  --color-warning: #ff991f;
-  --color-info: #0065ff;
-  --color-surface: #ffffff;
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'SF Mono', 'Consolas', 'Liberation Mono', monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #1d2125; --color-bg-secondary: #22272b; --color-text: #dee4ea;
-    --color-text-secondary: #9fadbc; --color-text-muted: #738496;
-    --color-border-light: #2c333a; --color-border: #38414a; --color-surface: #282e33;
-  }
-}
-body { background: var(--color-bg); font-family: var(--font-sans); color: var(--color-text); margin: 0; padding: 24px; max-width: 1200px; margin: 0 auto; }
-h1 { font-size: 24px; font-weight: 700; margin: 0 0 4px; }
-.subtitle { color: var(--color-text-muted); font-size: 13px; margin-bottom: 24px; }
-.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
-.kpi { background: var(--color-bg-secondary); border: 1px solid var(--color-border-light); border-radius: 8px; padding: 16px; }
-.kpi-label { color: var(--color-text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
-.kpi-value { font-size: 28px; font-weight: 700; font-family: var(--font-mono); margin: 4px 0; }
-.kpi-detail { color: var(--color-text-secondary); font-size: 12px; }
-.chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-.chart-card { background: var(--color-bg-secondary); border: 1px solid var(--color-border-light); border-radius: 8px; padding: 16px; }
-.chart-full { grid-column: 1 / -1; }
-.insights { background: var(--color-bg-secondary); border: 1px solid var(--color-border-light); border-radius: 8px; padding: 20px; margin-top: 16px; }
-.insights h3 { margin: 0 0 12px; font-size: 15px; }
-.insight-item { display: flex; gap: 8px; margin-bottom: 10px; font-size: 13px; line-height: 1.6; }
-.insight-icon { flex-shrink: 0; }
-@media (max-width: 768px) {
-  .kpi-row { grid-template-columns: repeat(2, 1fr); }
-  .chart-grid { grid-template-columns: 1fr; }
-  .chart-full { grid-column: 1; }
-  .kpi-value { font-size: 22px; }
-}
-</style>
-</head>
+:root { --color-bg:#ffffff; --color-bg-secondary:#f8f9fa; --color-text:#172b4d; --color-text-secondary:#44546f; --color-text-muted:#8993a4; --color-border-light:#ebecf0; --color-border:#dfe1e6; --color-primary:#0052CC; --color-surface:#ffffff;
+  --font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; --font-mono:'SF Mono','Consolas','Liberation Mono',monospace; }
+@media (prefers-color-scheme: dark) { :root { --color-bg:#1d2125; --color-bg-secondary:#22272b; --color-text:#dee4ea; --color-text-secondary:#9fadbc; --color-text-muted:#738496; --color-border-light:#2c333a; --color-border:#38414a; --color-surface:#282e33; } }
+body { background:var(--color-bg); font-family:var(--font-sans); color:var(--color-text); padding:24px; max-width:1200px; margin:0 auto; }
+h1 { font-size:24px; font-weight:700; margin:0 0 4px; }
+.subtitle { color:var(--color-text-muted); font-size:13px; margin-bottom:16px; }
+.note { background:var(--color-bg-secondary); border-left:3px solid #ff991f; border-radius:4px; padding:10px 14px; font-size:12px; color:var(--color-text-secondary); line-height:1.6; margin-bottom:20px; }
+.kpi-row { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:24px; }
+.kpi { background:var(--color-bg-secondary); border:1px solid var(--color-border-light); border-radius:8px; padding:16px; }
+.kpi-label { color:var(--color-text-muted); font-size:11px; text-transform:uppercase; letter-spacing:.05em; }
+.kpi-value { font-size:28px; font-weight:700; font-family:var(--font-mono); margin:4px 0; }
+.kpi-detail { color:var(--color-text-secondary); font-size:12px; }
+.chart-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+.chart-card { background:var(--color-bg-secondary); border:1px solid var(--color-border-light); border-radius:8px; padding:16px; }
+.chart-full { grid-column:1/-1; }
+.insights { background:var(--color-bg-secondary); border:1px solid var(--color-border-light); border-radius:8px; padding:20px; margin-top:16px; }
+.insights h3 { margin:0 0 12px; font-size:15px; }
+.insight-item { display:flex; gap:8px; margin-bottom:10px; font-size:13px; line-height:1.6; }
+@media (max-width:768px) { .kpi-row { grid-template-columns:repeat(2,1fr); } .chart-grid { grid-template-columns:1fr; } .chart-full { grid-column:1; } .kpi-value { font-size:22px; } }
+</style></head>
 <body>
 <h1>COE Analysis Dashboard</h1>
-<p class="subtitle">2,811 COE events across 88 EU sites &middot; Jul 2025 – Aug 2026 &middot; 14 monthly exports</p>
+<p class="subtitle"><strong>Approved COEs only</strong> &middot; 2,874 approved across 87 EU sites &middot; Jul 2025 – Nov 2026 &middot; 17 monthly exports &middot; updated 7 Dec 2026</p>
+<div class="note"><strong>Approved only:</strong> saved, revised, sent and send-to-review COEs (1,166 of 4,040) are deprecated and excluded. Recent months (esp. Oct–Nov 2026) will grow as outstanding COEs get approved.</div>
 
 <div class="kpi-row">
-  <div class="kpi"><div class="kpi-label">Total Events</div><div class="kpi-value" id="k1">2,811</div><div class="kpi-detail">14 months of data</div></div>
-  <div class="kpi"><div class="kpi-label">Total Late Slams</div><div class="kpi-value" id="k2">7,867,729</div><div class="kpi-detail">Across all sites</div></div>
-  <div class="kpi"><div class="kpi-label">Avg per Event</div><div class="kpi-value" id="k3">2,801</div><div class="kpi-detail">Late slam units</div></div>
-  <div class="kpi"><div class="kpi-label">Sites Affected</div><div class="kpi-value" id="k4">88</div><div class="kpi-detail">Top: Execution → Dwell</div></div>
+  <div class="kpi"><div class="kpi-label">Approved COEs</div><div class="kpi-value">2,874</div><div class="kpi-detail">17 months &middot; 87 sites</div></div>
+  <div class="kpi"><div class="kpi-label">Total Late Slams</div><div class="kpi-value">8.31M</div><div class="kpi-detail">8,305,563 units</div></div>
+  <div class="kpi"><div class="kpi-label">Avg per COE</div><div class="kpi-value">2,890</div><div class="kpi-detail">Late slam units</div></div>
+  <div class="kpi"><div class="kpi-label">Right First Time</div><div class="kpi-value">56%</div><div class="kpi-detail">409 of 730 approved at revision 1</div></div>
 </div>
 
 <div class="chart-grid">
@@ -68,39 +42,41 @@ h1 { font-size: 24px; font-weight: 700; margin: 0 0 4px; }
   <div class="chart-card"><div id="catChart" style="height:300px;"></div></div>
   <div class="chart-card"><div id="shiftChart" style="height:300px;"></div></div>
   <div class="chart-card chart-full"><div id="rcChart" style="height:300px;"></div></div>
+  <div class="chart-card chart-full"><div id="shiftRc" style="height:340px;"></div></div>
   <div class="chart-card chart-full"><div id="siteChart" style="height:320px;"></div></div>
-  <div class="chart-card chart-full"><div id="heatmap" style="height:300px;"></div></div>
+  <div class="chart-card chart-full"><div id="heatmap" style="height:320px;"></div></div>
+  <div class="chart-card chart-full"><div id="revChart" style="height:320px;"></div></div>
 </div>
 
 <div class="insights">
-  <h3>🔍 Key Insights</h3>
-  <div class="insight-item"><span class="insight-icon">📊</span><span><strong>Execution dominates (49%)</strong> — Dwell Management alone accounts for 574 events (20%). Focus COE quality improvement on dwell root cause chains: C7 clearance, SLAM saturation, and ship sorter recirculation patterns.</span></div>
-  <div class="insight-item"><span class="insight-icon">🌙</span><span><strong>Night shift = 66% of all events</strong> (1,857 of 2,811). Night shift also has the highest avg impact (3,030 units/event). Targeted night-shift process improvements would yield disproportionate impact.</span></div>
-  <div class="insight-item"><span class="insight-icon">📈</span><span><strong>March 2026 was the worst month</strong> — 281 events totalling 1.74M late slams (avg 6,200/event). November 2025 had the most events (310) but lower per-event severity.</span></div>
-  <div class="insight-item"><span class="insight-icon">🏭</span><span><strong>LCY3 is the most frequent</strong> (276 events, 420K units) — nearly double the next site. LCY2 (231), BRS2 (157), and EMA4 (143) round out the top 4. All are Execution/Dwell dominated.</span></div>
-  <div class="insight-item"><span class="insight-icon">⚙️</span><span><strong>Mechanical events are rare but costly</strong> — 460 events but 1.84M units (avg 3,994/event). Ship Sorter alone: 96 events, 990K units (avg 10,316 — highest per-event impact of any root cause).</span></div>
-  <div class="insight-item"><span class="insight-icon">🎯</span><span><strong>For COE writing</strong>: 70% of COEs are Execution category. Master the Dwell Management templates (4.38/4.39/4.41/4.42) and the Staffing templates — together they cover 75% of Execution events.</span></div>
+  <h3>🔍 Key Insights (approved COEs)</h3>
+  <div class="insight-item"><span>📈</span><span><strong>Nov 2026 = 265 approved, 900K units</strong> — the highest month of 2026 by count, and still rising as Nov COEs are approved. Worst month by units remains Mar 2026 (1.67M); by count Nov 2025 (272).</span></div>
+  <div class="insight-item"><span>📊</span><span><strong>Execution dominates (45%)</strong> — 1,282 approved. Dwell Management (526), Staffing (414) and Rate Performance (260) are the top 3 root causes = 42% of approved COEs.</span></div>
+  <div class="insight-item"><span>🚚</span><span><strong>Transshipment has stayed high</strong> — 63 approved in Oct and 61 in Nov (previous high 40). TSO - Trans Cap is now the #4 root cause (190). TSO - Execution went from 2.1 to 11.1 approved per month.</span></div>
+  <div class="insight-item"><span>💻</span><span><strong>System/Software Error at a new high</strong> — 34 approved in Nov after 33 in Oct (vs ≤13 before Aug). System Error went from 3.1 to 15.4 approved per month.</span></div>
+  <div class="insight-item"><span>🌙</span><span><strong>Night shift = 64%</strong> of approved COEs (1,829, avg 3,086 units). Late shift is rarer (381) but highest avg impact (3,543).</span></div>
+  <div class="insight-item"><span>🏭</span><span><strong>LCY3 most frequent</strong> (237 approved), then LCY2 (214) and ERF1 (160). ERF1 has by far the most units (881K).</span></div>
+  <div class="insight-item"><span>⚙️</span><span><strong>Highest impact per COE:</strong> Fire Evacuation 10,166 (33), Ship Sorter 8,628 (90), Network SEV1 8,108 (171), TSO - Trans Cap 5,477 (190).</span></div>
+  <div class="insight-item"><span>📝</span><span><strong>Right first time is falling:</strong> 56% overall, 51% in May–Nov, and only 45% in Nov 2026 (55 of 121). Average revisions to approval hit 2.32 in Nov — the highest month.</span></div>
 </div>
 
 <script>
 var tx='#44546f',tm='#8993a4',gl='#ebecf0',pr='#0052CC',su='#36b37e',er='#de350b',wa='#ff991f',inf='#0065ff',sf='#fff',bd='#dfe1e6',ft='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif';
-if(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches){tx='#9fadbc';tm='#738496';gl='#2c333a';sf='#282e33';bd='#38414a';}
+if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){tx='#9fadbc';tm='#738496';gl='#2c333a';sf='#282e33';bd='#38414a';}
 var cb={backgroundColor:'transparent',style:{fontFamily:ft}};
 var ax={labels:{style:{color:tx}},lineColor:gl,tickColor:gl};
 var ya={labels:{style:{color:tx}},gridLineColor:gl,title:{style:{color:tm}}};
 var tt={backgroundColor:sf,borderColor:bd,style:{color:tx}};
 var ts={color:tx,fontWeight:'600',fontSize:'15px'};
-
-Highcharts.chart('trendChart',{chart:Object.assign({},cb,{type:'areaspline'}),title:{text:'Monthly Trend',style:ts},xAxis:Object.assign({},ax,{categories:["Jul'25","Aug'25","Sep'25","Oct'25","Nov'25","Dec'25","Jan'26","Feb'26","Mar'26","Apr'26","May'26","Jun'26","Jul'26","Aug'26"]}),yAxis:[Object.assign({},ya,{title:{text:'Events'}}),Object.assign({},ya,{title:{text:'Late Slam Units'},opposite:true})],tooltip:Object.assign({},tt,{shared:true}),series:[{name:'Events',data:[108,172,251,242,310,90,165,170,281,227,260,228,238,69],color:pr,fillOpacity:0.1},{name:'Total Units',data:[188673,250351,467288,705295,1097527,374100,492073,208220,1742220,443118,574105,685937,549104,89718],yAxis:1,color:wa,fillOpacity:0.08,type:'areaspline'}],credits:{enabled:false}});
-
-Highcharts.chart('catChart',{chart:Object.assign({},cb,{type:'pie'}),title:{text:'By Category',style:ts},tooltip:Object.assign({},tt,{pointFormat:'<b>{point.y}</b> events ({point.percentage:.1f}%)'}),colors:[pr,er,'#8b5cf6',wa,su,inf,'#ec4899','#06b6d4'],series:[{name:'Events',innerSize:'45%',data:[{name:'Execution',y:1373},{name:'Mechanical',y:460},{name:'Transshipment',y:274},{name:'Large Scale Events',y:260},{name:'Planning',y:185},{name:'Transportation',y:137},{name:'System/Software Error',y:93},{name:'Late Charge',y:29}]}],plotOptions:{pie:{dataLabels:{format:'{point.name}<br>{point.percentage:.0f}%',style:{fontSize:'11px',color:tx}}}},credits:{enabled:false}});
-
-Highcharts.chart('shiftChart',{chart:Object.assign({},cb,{type:'pie'}),title:{text:'By Shift',style:ts},tooltip:Object.assign({},tt,{pointFormat:'<b>{point.y}</b> events ({point.percentage:.1f}%)'}),colors:['#1e293b',wa,su,pr],series:[{name:'Events',innerSize:'45%',data:[{name:'Night',y:1857},{name:'Early',y:631},{name:'Late',y:287},{name:'Central',y:36}]}],plotOptions:{pie:{dataLabels:{format:'{point.name}<br>{point.y}',style:{fontSize:'11px',color:tx}}}},credits:{enabled:false}});
-
-Highcharts.chart('rcChart',{chart:Object.assign({},cb,{type:'bar'}),title:{text:'Top 10 Root Causes',style:ts},xAxis:Object.assign({},ax,{categories:['Dwell Management','Staffing','Rate Performance','Network SEV1','TSO - Trans Cap','Trans Capacity','Ship Sorter','Execution','System Error','AFE Tray Sorter']}),yAxis:Object.assign({},ya,{title:{text:'Events'}}),tooltip:tt,series:[{name:'Events',data:[574,460,282,177,167,137,96,94,74,74],color:pr}],plotOptions:{bar:{dataLabels:{enabled:true,style:{color:tx,fontSize:'11px'}}}},legend:{enabled:false},credits:{enabled:false}});
-
-Highcharts.chart('siteChart',{chart:Object.assign({},cb,{type:'column'}),title:{text:'Top 15 Sites by Events',style:ts},xAxis:Object.assign({},ax,{categories:['LCY3','LCY2','BRS2','EMA4','LBA5','ERF1','BRQ2','ORY4','PRG2','DSA6','DSA2','PAD2','POZ2','LIL1','BRE2']}),yAxis:[Object.assign({},ya,{title:{text:'Events'}}),Object.assign({},ya,{title:{text:'Total Units'},opposite:true})],tooltip:Object.assign({},tt,{shared:true}),series:[{name:'Events',data:[276,231,157,143,94,94,88,87,81,79,78,77,67,66,53],color:pr},{name:'Total Units',data:[420330,279143,267764,298960,375584,621393,214314,238182,317714,196436,103441,547809,338784,175465,305820],type:'spline',yAxis:1,color:er}],credits:{enabled:false}});
-
-Highcharts.chart('heatmap',{chart:cb,title:{text:'Category × Month Heatmap',style:ts},xAxis:Object.assign({},ax,{categories:["Jul'25","Aug'25","Sep'25","Oct'25","Nov'25","Dec'25","Jan'26","Feb'26","Mar'26","Apr'26","May'26","Jun'26","Jul'26","Aug'26"]}),yAxis:Object.assign({},ya,{categories:['Execution','LSE','Late Charge','Mechanical','Planning','Sys/SW Error','Transportation','Transshipment'],title:null}),colorAxis:{min:0,minColor:'#ffffff',maxColor:pr},tooltip:Object.assign({},tt,{formatter:function(){return '<b>'+this.series.yAxis.categories[this.point.y]+'</b><br>'+this.series.xAxis.categories[this.point.x]+': <b>'+this.point.value+'</b> events';}}),series:[{type:'heatmap',borderWidth:1,borderColor:gl,data:[[0,0,57],[0,1,6],[0,3,17],[0,4,6],[0,5,3],[0,6,6],[0,7,13],[1,0,90],[1,1,3],[1,2,2],[1,3,27],[1,4,13],[1,5,8],[1,6,10],[1,7,19],[2,0,115],[2,1,22],[2,2,4],[2,3,38],[2,4,21],[2,5,11],[2,6,14],[2,7,26],[3,0,99],[3,1,21],[3,2,5],[3,3,38],[3,4,18],[3,5,13],[3,6,17],[3,7,31],[4,0,117],[4,1,48],[4,2,4],[4,3,53],[4,4,24],[4,5,11],[4,6,20],[4,7,33],[5,0,44],[5,1,5],[5,2,3],[5,3,8],[5,4,9],[5,5,3],[5,6,6],[5,7,12],[6,0,69],[6,1,33],[6,2,5],[6,3,24],[6,4,11],[6,5,3],[6,6,5],[6,7,15],[7,0,96],[7,1,10],[7,3,25],[7,4,12],[7,5,8],[7,6,5],[7,7,14],[8,0,123],[8,1,47],[8,2,2],[8,3,46],[8,4,22],[8,5,10],[8,6,10],[8,7,21],[9,0,106],[9,1,15],[9,2,2],[9,3,37],[9,4,14],[9,5,5],[9,6,14],[9,7,34],[10,0,117],[10,1,19],[10,2,1],[10,3,49],[10,4,11],[10,5,5],[10,6,13],[10,7,45],[11,0,120],[11,1,18],[11,2,1],[11,3,38],[11,4,11],[11,5,8],[11,6,12],[11,7,20],[12,0,126],[12,1,12],[12,3,48],[12,4,11],[12,5,5],[12,6,5],[12,7,31],[13,0,36],[13,1,1],[13,3,12],[13,4,2],[13,6,12],[13,7,6]],dataLabels:{enabled:true,style:{fontSize:'10px',fontWeight:'400',color:'#333',textOutline:'none'}}}],legend:{enabled:false},credits:{enabled:false}});
+var lg={itemStyle:{color:tx}};
+var M=["Jul'25", "Aug'25", "Sep'25", "Oct'25", "Nov'25", "Dec'25", "Jan'26", "Feb'26", "Mar'26", "Apr'26", "May'26", "Jun'26", "Jul'26", "Aug'26", "Sep'26", "Oct'26", "Nov'26"];
+Highcharts.chart('trendChart',{chart:Object.assign({},cb,{type:'areaspline'}),title:{text:'Monthly Trend — Approved COEs',style:ts},xAxis:Object.assign({},ax,{categories:M}),yAxis:[Object.assign({},ya,{title:{text:'Approved COEs'}}),Object.assign({},ya,{title:{text:'Late Slam Units'},opposite:true})],tooltip:Object.assign({},tt,{shared:true}),legend:lg,series:[{name:'Approved COEs',data:[96, 162, 221, 200, 272, 63, 157, 154, 236, 116, 175, 140, 111, 175, 126, 205, 265],color:pr,fillOpacity:0.1},{name:'Total Units',data:[140880, 214595, 428391, 495773, 1029072, 261018, 484388, 194718, 1667223, 223863, 428388, 351781, 211403, 308622, 297551, 667491, 900406],yAxis:1,color:wa,fillOpacity:0.08}],credits:{enabled:false}});
+Highcharts.chart('catChart',{chart:Object.assign({},cb,{type:'pie'}),title:{text:'By Category',style:ts},tooltip:Object.assign({},tt,{pointFormat:'<b>{point.y}</b> COEs ({point.percentage:.1f}%)'}),colors:[pr,er,'#8b5cf6',wa,su,inf,'#ec4899','#06b6d4'],series:[{name:'COEs',innerSize:'45%',data:[{"name": "Execution", "y": 1282}, {"name": "Mechanical", "y": 515}, {"name": "Transshipment", "y": 348}, {"name": "Large Scale Events", "y": 252}, {"name": "Planning", "y": 166}, {"name": "System/Software Error", "y": 161}, {"name": "Transportation", "y": 123}, {"name": "Late Charge", "y": 27}]}],plotOptions:{pie:{dataLabels:{format:'{point.name}<br>{point.percentage:.0f}%',style:{fontSize:'11px',color:tx}}}},credits:{enabled:false}});
+Highcharts.chart('shiftChart',{chart:Object.assign({},cb,{type:'pie'}),title:{text:'By Shift',style:ts},tooltip:Object.assign({},tt,{pointFormat:'<b>{point.y}</b> COEs ({point.percentage:.1f}%)'}),colors:['#1e293b',wa,su,pr],series:[{name:'COEs',innerSize:'45%',data:[{name:'Night',y:1829},{name:'Early',y:630},{name:'Late',y:381},{name:'Central',y:34}]}],plotOptions:{pie:{dataLabels:{format:'{point.name}<br>{point.y}',style:{fontSize:'11px',color:tx}}}},credits:{enabled:false}});
+Highcharts.chart('rcChart',{chart:Object.assign({},cb,{type:'bar'}),title:{text:'Top 10 Root Causes (approved)',style:ts},xAxis:Object.assign({},ax,{categories:["Dwell Management", "Staffing", "Rate Performance", "TSO - Trans Cap", "Network SEV1", "System Error", "Execution", "Trans Capacity", "TSO - Execution", "Ship Sorter"]}),yAxis:Object.assign({},ya,{title:{text:'Approved COEs'}}),tooltip:tt,series:[{name:'COEs',data:[526, 414, 260, 190, 171, 139, 125, 122, 99, 90],color:pr}],plotOptions:{bar:{dataLabels:{enabled:true,style:{color:tx,fontSize:'11px'}}}},legend:{enabled:false},credits:{enabled:false}});
+Highcharts.chart('shiftRc',{chart:Object.assign({},cb,{type:'bar'}),title:{text:'What changed: approved COEs per month, Jul 25–Apr 26 vs May–Nov 26',style:ts},xAxis:Object.assign({},ax,{categories:["Dwell Management", "Staffing", "Rate Performance", "System Error", "TSO - Trans Cap", "TSO - Execution", "Ship Sorter", "Network SEV1", "Trans Capacity"]}),yAxis:Object.assign({},ya,{title:{text:'Approved per month'}}),tooltip:Object.assign({},tt,{shared:true,valueSuffix:' / month'}),legend:lg,series:[{name:'Jul 25–Apr 26',data:[35.7, 27.7, 15.8, 3.1, 7.9, 2.1, 6.0, 16.6, 8.5],color:'#97a0af'},{name:'May–Nov 26',data:[24.1, 19.6, 14.6, 15.4, 15.9, 11.1, 4.3, 0.7, 5.3],color:er}],plotOptions:{bar:{dataLabels:{enabled:true,style:{color:tx,fontSize:'10px',fontWeight:'400'}}}},credits:{enabled:false}});
+Highcharts.chart('siteChart',{chart:Object.assign({},cb,{type:'column'}),title:{text:'Top 15 Sites by Approved COEs',style:ts},xAxis:Object.assign({},ax,{categories:["LCY3", "LCY2", "ERF1", "BRS2", "EMA4", "ORY4", "BRQ2", "LBA5", "DSA6", "DSA2", "NUE1", "PAD2", "PRG2", "LEJ5", "SCN2"]}),yAxis:[Object.assign({},ya,{title:{text:'COEs'}}),Object.assign({},ya,{title:{text:'Total Units'},opposite:true})],tooltip:Object.assign({},tt,{shared:true}),legend:lg,series:[{name:'Approved COEs',data:[237, 214, 160, 141, 123, 119, 101, 95, 87, 74, 74, 71, 69, 66, 58],color:pr},{name:'Total Units',data:[386933, 298658, 880525, 269091, 309116, 340767, 248069, 401955, 195245, 86139, 238945, 373118, 281218, 206237, 262940],type:'spline',yAxis:1,color:er}],credits:{enabled:false}});
+Highcharts.chart('heatmap',{chart:cb,title:{text:'Category × Month Heatmap (approved)',style:ts},xAxis:Object.assign({},ax,{categories:M}),yAxis:Object.assign({},ya,{categories:["Execution", "LSE", "Late Charge", "Mechanical", "Planning", "Sys/SW Error", "Transportation", "Transshipment"],title:null,reversed:true}),colorAxis:{min:0,minColor:'#ffffff',maxColor:pr},tooltip:Object.assign({},tt,{formatter:function(){return '<b>'+this.series.yAxis.categories[this.point.y]+'</b><br>'+this.series.xAxis.categories[this.point.x]+': <b>'+this.point.value+'</b> COEs';}}),series:[{type:'heatmap',borderWidth:1,borderColor:gl,data:[[0, 0, 55], [0, 1, 6], [0, 3, 17], [0, 4, 4], [0, 5, 3], [0, 6, 11], [1, 0, 93], [1, 1, 6], [1, 3, 34], [1, 4, 13], [1, 5, 4], [1, 6, 11], [1, 7, 1], [2, 0, 89], [2, 1, 69], [2, 3, 29], [2, 4, 17], [2, 5, 5], [2, 6, 10], [2, 7, 2], [3, 0, 102], [3, 1, 19], [3, 2, 2], [3, 3, 36], [3, 4, 14], [3, 5, 5], [3, 6, 9], [3, 7, 13], [4, 0, 157], [4, 1, 10], [4, 2, 1], [4, 3, 48], [4, 4, 18], [4, 5, 13], [4, 6, 8], [4, 7, 17], [5, 0, 34], [5, 1, 1], [5, 3, 18], [5, 4, 6], [5, 5, 1], [5, 6, 2], [5, 7, 1], [6, 0, 83], [6, 1, 12], [6, 2, 1], [6, 3, 21], [6, 4, 11], [6, 6, 9], [6, 7, 20], [7, 0, 75], [7, 1, 24], [7, 2, 1], [7, 3, 33], [7, 4, 7], [7, 5, 2], [7, 6, 10], [7, 7, 2], [8, 0, 85], [8, 1, 67], [8, 2, 1], [8, 3, 35], [8, 4, 5], [8, 5, 4], [8, 6, 10], [8, 7, 29], [9, 0, 57], [9, 1, 5], [9, 3, 15], [9, 4, 4], [9, 5, 1], [9, 6, 5], [9, 7, 29], [10, 0, 59], [10, 1, 2], [10, 2, 1], [10, 3, 28], [10, 4, 16], [10, 5, 8], [10, 6, 21], [10, 7, 40], [11, 0, 70], [11, 1, 7], [11, 2, 3], [11, 3, 25], [11, 4, 7], [11, 5, 5], [11, 6, 4], [11, 7, 19], [12, 0, 56], [12, 1, 1], [12, 2, 1], [12, 3, 22], [12, 4, 4], [12, 5, 7], [12, 6, 1], [12, 7, 19], [13, 0, 93], [13, 1, 9], [13, 2, 1], [13, 3, 28], [13, 4, 7], [13, 5, 13], [13, 6, 4], [13, 7, 20], [14, 0, 37], [14, 1, 6], [14, 3, 35], [14, 4, 11], [14, 5, 23], [14, 6, 2], [14, 7, 12], [15, 0, 42], [15, 1, 3], [15, 2, 11], [15, 3, 45], [15, 4, 6], [15, 5, 33], [15, 6, 2], [15, 7, 63], [16, 0, 95], [16, 1, 5], [16, 2, 4], [16, 3, 46], [16, 4, 16], [16, 5, 34], [16, 6, 4], [16, 7, 61]],dataLabels:{enabled:true,style:{fontSize:'10px',fontWeight:'400',color:'#333',textOutline:'none'}}}],legend:{enabled:false},credits:{enabled:false}});
+Highcharts.chart('revChart',{chart:Object.assign({},cb,{type:'column'}),title:{text:'Revisions to Approval by Month',style:ts},subtitle:{text:'Approved COEs with a revision number recorded (730). 1.0 = approved first time.',style:{color:tm}},xAxis:Object.assign({},ax,{categories:M}),yAxis:[Object.assign({},ya,{title:{text:'COEs with revision recorded'}}),Object.assign({},ya,{title:{text:'Avg revisions'},opposite:true,min:1})],tooltip:Object.assign({},tt,{shared:true}),legend:lg,series:[{name:'COEs',data:[21, 29, 31, 26, 64, 15, 28, 32, 53, 27, 53, 29, 32, 29, 52, 88, 121],color:'#97a0af'},{name:'Avg revisions to approval',type:'spline',yAxis:1,data:[1.76, 1.86, 1.58, 1.46, 1.97, 1.33, 1.71, 1.5, 1.77, 1.63, 1.72, 1.97, 1.91, 1.72, 1.9, 2.09, 2.32],color:er}],credits:{enabled:false}});
 </script>
 </body></html>
